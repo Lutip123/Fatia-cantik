@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Fatia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg: radial-gradient(circle at 18% 18%, #ffffff 0%, #fff0f6 40%, #ffd6e7 100%);
+--card: #ffffff;
+--soft: #fff0f6;
+--magenta: #d90368;
+--magenta-light: #f22e8a;
+--magenta-dark: #9c024a;
+--pink: #ff4d94;
+--text: #4a1525;
+--muted: #824358;
+--border: #f5bcd4;
+--shadow: rgba(217, 3, 104, 0.17);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+background: var(--bg);
+color: var(--text);
+min-height: 100vh;
+min-height: 100dvh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 64px 16px 28px;
+overflow-x: hidden;
+position: relative;
+}
+
+.bg-decor {
+position: fixed;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+z-index: 0;
+}
+.bg-orb {
+position: absolute;
+border-radius: 50%;
+filter: blur(55px);
+opacity: 0.42;
+animation: drift 14s ease-in-out infinite alternate;
+}
+.bg-orb-1 { width: 290px; height: 290px; background: #ff9ec9; top: -70px; left: -60px; }
+.bg-orb-2 { width: 310px; height: 310px; background: #ffffff; bottom: -80px; right: -50px; animation-delay: -5s; }
+@keyframes drift {
+from { transform: translate(0, 0) scale(1); }
+to { transform: translate(28px, 22px) scale(1.08); }
+}
+.ambient-heart {
+position: absolute;
+bottom: -36px;
+fill: var(--pink);
+opacity: 0.16;
+animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+0% { transform: translateY(0) scale(0.75) rotate(-10deg); opacity: 0; }
+18% { opacity: 0.2; }
+82% { opacity: 0.14; }
+100% { transform: translateY(-112vh) scale(1.1) rotate(18deg); opacity: 0; }
+}
+
+.sound-toggle {
+position: fixed;
+top: 16px;
+right: 16px;
+z-index: 50;
+display: inline-flex;
+align-items: center;
+gap: 7px;
+background: rgba(255, 255, 255, 0.94);
+color: var(--magenta);
+border: 1.5px solid var(--border);
+border-radius: 999px;
+padding: 8px 14px;
+font-family: inherit;
+font-size: 0.82rem;
+font-weight: 500;
+cursor: pointer;
+box-shadow: 0 4px 0 #eebcd2, 0 8px 18px var(--shadow);
+transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.sound-toggle:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #eebcd2, 0 12px 22px var(--shadow); }
+.sound-toggle:active { transform: translateY(3px); box-shadow: 0 1px 0 #eebcd2; }
+.sound-toggle svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+.sound-toggle.is-muted { color: var(--muted); opacity: 0.82; }
+
+.container {
+width: 100%;
+max-width: 600px;
+position: relative;
+z-index: 2;
+perspective: 1400px;
+}
+
+.screen {
+transform-style: preserve-3d;
+transition: opacity 0.36s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.screen.is-hidden { display: none; }
+.screen.is-leaving { opacity: 0; transform: scale(0.93) translateY(-20px) rotateX(8deg); pointer-events: none; }
+.screen.is-entering { animation: screenIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes screenIn {
+from { opacity: 0; transform: translateY(26px) scale(0.94) rotateX(-8deg); }
+to { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
+}
+
+/* Amplop 3D */
+.envelope-screen { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.envelope-title {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: clamp(1.9rem, 5vw, 2.5rem);
+color: var(--magenta);
+margin-bottom: 8px;
+text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+.envelope-subtitle { font-size: 0.95rem; color: var(--muted); max-width: 400px; margin: 0 auto 24px; }
+.envelope-stage { perspective: 1100px; width: 100%; display: flex; justify-content: center; margin: 14px 0 32px; }
+.envelope-box {
+position: relative;
+width: min(350px, 88vw);
+aspect-ratio: 350 / 225;
+cursor: pointer;
+transform-style: preserve-3d;
+animation: gentleFloat 3.6s ease-in-out infinite;
+transition: transform 0.25s ease;
+}
+.envelope-box:hover { transform: translateY(-4px) scale(1.015); }
+.envelope-box.is-opening { animation: none; cursor: default; }
+@keyframes gentleFloat {
+0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+50% { transform: translateY(-9px) rotate(0.6deg); }
+}
+.env-shadow {
+position: absolute;
+left: 8%; right: 8%; bottom: -22px; height: 22px;
+border-radius: 50%;
+background: radial-gradient(ellipse at center, rgba(217, 3, 104, 0.24) 0%, transparent 72%);
+}
+.env-back {
+position: absolute;
+inset: 0;
+border-radius: 14px;
+background: linear-gradient(180deg, #f8bfd6 0%, #ffe4ef 100%);
+border: 1.5px solid #f2abc8;
+box-shadow: 0 18px 34px rgba(156, 2, 74, 0.18);
+z-index: 1;
+}
+.env-letter-peek {
+position: absolute;
+left: 7%; right: 7%; top: 9%; bottom: 10%;
+background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%);
+border-radius: 12px;
+border: 1.5px solid #f7c6da;
+box-shadow: 0 8px 20px rgba(217, 3, 104, 0.14);
+z-index: 2;
+padding: 18px 16px;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+.envelope-box.letter-out .env-letter-peek {
+transform: translateY(-56%) scale(1.04) rotate(-1deg);
+box-shadow: 0 20px 36px rgba(217, 3, 104, 0.25);
+}
+.peek-title { font-family: 'Playfair Display', Georgia, serif; color: var(--magenta); font-weight: 700; font-size: 1.05rem; }
+.peek-bars { width: 72%; display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+.peek-bars span { display: block; height: 6px; border-radius: 999px; background: linear-gradient(90deg, #ffd1e4, #ffe8f1); }
+.peek-bars span:nth-child(2) { width: 88%; }
+.peek-bars span:nth-child(3) { width: 64%; }
+.env-front {
+position: absolute; inset: 0; z-index: 3;
+border-radius: 14px; overflow: hidden; pointer-events: none;
+border: 1.5px solid #f4b7d0;
+}
+.env-left { position: absolute; inset: 0; background: linear-gradient(135deg, #fffafd 0%, #ffe3ef 100%); clip-path: polygon(0 0, 52% 54%, 0 100%); }
+.env-right { position: absolute; inset: 0; background: linear-gradient(225deg, #fffafd 0%, #ffdae9 100%); clip-path: polygon(100% 0, 48% 54%, 100% 100%); }
+.env-bottom { position: absolute; inset: 0; background: linear-gradient(0deg, #ffffff 0%, #ffebf4 100%); clip-path: polygon(0 100%, 50% 45%, 100% 100%); }
+.env-flap-wrap {
+position: absolute;
+top: 0; left: 0; right: 0; height: 58%;
+z-index: 4;
+transform-origin: top center;
+transition: transform 0.58s cubic-bezier(0.34, 1.18, 0.64, 1);
+filter: drop-shadow(0 6px 8px rgba(217, 3, 104, 0.14));
+}
+.env-flap {
+width: 100%; height: 100%;
+background: linear-gradient(180deg, #fff4f9 0%, #ffcee1 100%);
+clip-path: polygon(0 0, 100% 0, 50% 100%);
+border-top-left-radius: 14px;
+border-top-right-radius: 14px;
+}
+.envelope-box.is-opening .env-flap-wrap { transform: rotateX(176deg); filter: drop-shadow(0 -2px 4px rgba(217, 3, 104, 0.08)); }
+.envelope-box.flap-behind .env-flap-wrap { z-index: 1; }
+.envelope-box.flap-behind .env-flap { background: linear-gradient(180deg, #f7bcd4 0%, #ffdbe9 100%); }
+.wax-seal {
+position: absolute;
+left: 50%; top: 54%;
+transform: translate(-50%, -50%);
+width: 56px; height: 56px;
+border-radius: 50%;
+border: 2px solid rgba(255, 255, 255, 0.6);
+background: radial-gradient(circle at 32% 28%, #ff5ca8 0%, #d90368 58%, #9c024a 100%);
+box-shadow: 0 6px 0 #7b023a, 0 12px 22px rgba(156, 2, 74, 0.36), inset 0 2px 4px rgba(255, 255, 255, 0.42);
+z-index: 5;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer;
+transition: transform 0.22s ease, opacity 0.28s ease;
+}
+.wax-seal svg { width: 23px; height: 23px; fill: #fff; }
+.envelope-box:not(.is-opening):hover .wax-seal { transform: translate(-50%, -55%) scale(1.08); }
+.envelope-box.is-opening .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.45); pointer-events: none; }
+.env-hint { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+
+/* Kartu 3D */
+.card-3d {
+background: linear-gradient(180deg, #ffffff 0%, #fffafd 100%);
+border-radius: 26px;
+padding: 38px 36px 32px;
+border: 2px solid var(--border);
+box-shadow: 0 10px 0 #f3bdd5, 0 24px 50px rgba(156, 2, 74, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+position: relative;
+overflow: hidden;
+transition: transform 0.2s ease-out;
+will-change: transform;
+}
+.card-3d::before {
+content: '';
+position: absolute;
+top: 0; left: 0; right: 0; height: 7px;
+background: linear-gradient(90deg, var(--magenta), var(--pink), #ff99c8, var(--magenta));
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.mini-badge {
+display: inline-flex; align-items: center; gap: 6px;
+background: var(--soft); color: var(--magenta);
+border: 1px solid var(--border); border-radius: 999px;
+padding: 4px 12px; font-size: 0.76rem; font-weight: 500;
+}
+.mini-badge svg { width: 12px; height: 12px; fill: currentColor; }
+.progress-dots { display: flex; align-items: center; gap: 7px; }
+.progress-dot {
+width: 9px; height: 9px; border-radius: 50%;
+background: #f5cde0; border: none; cursor: pointer; padding: 0;
+transition: width 0.25s ease, background-color 0.25s ease;
+}
+.progress-dot.active { width: 24px; border-radius: 999px; background: linear-gradient(90deg, var(--magenta), var(--pink)); }
+
+.pages-viewport { position: relative; perspective: 1100px; min-height: 250px; margin-bottom: 24px; }
+.page { display: none; backface-visibility: hidden; }
+.page.active { display: block; }
+.page.enter-next { animation: enterNext 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.page.leave-next { animation: leaveNext 0.24s ease-in forwards; }
+.page.enter-prev { animation: enterPrev 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.page.leave-prev { animation: leavePrev 0.24s ease-in forwards; }
+@keyframes enterNext {
+from { opacity: 0; transform: perspective(900px) translateX(46px) rotateY(-14deg) scale(0.97); }
+to { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0) scale(1); }
+}
+@keyframes leaveNext {
+from { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0) scale(1); }
+to { opacity: 0; transform: perspective(900px) translateX(-42px) rotateY(14deg) scale(0.96); }
+}
+@keyframes enterPrev {
+from { opacity: 0; transform: perspective(900px) translateX(-46px) rotateY(14deg) scale(0.97); }
+to { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0) scale(1); }
+}
+@keyframes leavePrev {
+from { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0) scale(1); }
+to { opacity: 0; transform: perspective(900px) translateX(42px) rotateY(-14deg) scale(0.96); }
+}
+
+.page-header { text-align: center; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1.5px dashed var(--border); }
+.page-header h2, .reply-header h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 4vw, 2rem); color: var(--magenta); }
+.page-content { font-size: 1.02rem; line-height: 1.88; color: var(--text); }
+.page-content p { margin-bottom: 16px; }
+.page-content p:last-child { margin-bottom: 0; }
+
+.navigation-footer {
+display: flex; justify-content: space-between; align-items: center; gap: 10px;
+border-top: 1.5px solid var(--border); padding-top: 22px;
+}
+.page-indicator { font-size: 0.85rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+
+/* Tombol 3D tactile */
+.btn {
+font-family: inherit;
+font-size: 0.94rem;
+font-weight: 600;
+padding: 12px 24px;
+border-radius: 999px;
+cursor: pointer;
+border: 1.5px solid transparent;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+user-select: none;
+-webkit-tap-highlight-color: transparent;
+transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.2s ease;
+}
+.btn svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
+.btn:focus-visible, .sound-toggle:focus-visible, .wax-seal:focus-visible, .progress-dot:focus-visible, .chip-btn:focus-visible {
+outline: 3px solid var(--pink); outline-offset: 3px;
+}
+.btn-primary {
+color: #fff;
+background: linear-gradient(180deg, var(--magenta-light) 0%, var(--magenta) 100%);
+box-shadow: 0 5px 0 var(--magenta-dark), 0 10px 22px rgba(217, 3, 104, 0.3), inset 0 1.5px 0 rgba(255, 255, 255, 0.38);
+}
+.btn-primary:hover:not(:disabled) {
+transform: translateY(-2px);
+box-shadow: 0 7px 0 var(--magenta-dark), 0 14px 26px rgba(217, 3, 104, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--magenta-dark), 0 4px 10px rgba(217, 3, 104, 0.24); }
+.btn-secondary {
+color: var(--magenta);
+background: linear-gradient(180deg, #ffffff 0%, #fff2f8 100%);
+border-color: var(--border);
+box-shadow: 0 5px 0 #ebb5cd, 0 8px 16px rgba(217, 3, 104, 0.12), inset 0 1.5px 0 #fff;
+}
+.btn-secondary:hover:not(:disabled) {
+border-color: var(--pink); transform: translateY(-2px);
+box-shadow: 0 7px 0 #e6a0bf, 0 12px 22px rgba(217, 3, 104, 0.18);
+}
+.btn-secondary:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #e6a0bf; }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; transform: translateY(2px); box-shadow: 0 2px 0 #e4bfd0; }
+
+/* Form Balasan WA */
+.reply-header { text-align: center; margin-bottom: 18px; }
+.reply-header p { font-size: 0.94rem; color: var(--muted); line-height: 1.6; margin-top: 6px; }
+.quick-replies { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+.chip-btn {
+font-family: inherit;
+font-size: 0.82rem;
+font-weight: 500;
+color: var(--magenta);
+background: var(--soft);
+border: 1.5px solid var(--border);
+border-radius: 999px;
+padding: 7px 14px;
+cursor: pointer;
+box-shadow: 0 3px 0 #f2c2d7;
+transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.18s ease;
+}
+.chip-btn:hover { background: #ffe1ee; transform: translateY(-2px); box-shadow: 0 5px 0 #ebaec9; }
+.chip-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #ebaec9; }
+.reply-label { display: block; font-size: 0.84rem; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
+.reply-textarea {
+width: 100%;
+min-height: 120px;
+padding: 14px 16px;
+border-radius: 16px;
+border: 2px solid var(--border);
+background: #fff9fc;
+color: var(--text);
+font-family: inherit;
+font-size: 0.96rem;
+font-weight: 400;
+line-height: 1.65;
+resize: vertical;
+box-shadow: inset 0 2px 6px rgba(217, 3, 104, 0.06);
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.reply-textarea:focus { outline: none; background: #fff; border-color: var(--magenta); box-shadow: 0 0 0 4px rgba(255, 77, 148, 0.18); }
+.reply-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; min-height: 22px; font-size: 0.8rem; }
+.reply-feedback { color: var(--magenta); font-weight: 500; }
+.reply-feedback a { color: var(--magenta-dark); font-weight: 600; text-decoration: underline; }
+.char-count { color: var(--muted); margin-left: auto; white-space: nowrap; }
+.reply-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.reply-actions .btn-primary { flex: 1 1 210px; }
+.reply-actions .btn-secondary { flex: 1 1 150px; }
+
+/* Percikan Partikel */
+.sparkle-particle { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; will-change: transform, opacity; }
+.sparkle-dot { border-radius: 50%; }
+.sparkle-star { clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%); }
+
+@media (max-width: 520px) {
+.card-3d { padding: 26px 20px 24px; border-radius: 22px; }
+.pages-viewport { min-height: 235px; }
+.btn { padding: 11px 16px; font-size: 0.88rem; }
+.page-indicator { font-size: 0.78rem; }
+.wax-seal { width: 50px; height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="bg-decor" id="bgDecor" aria-hidden="true">
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+</div>
+
+<button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true">
+<svg id="soundIconOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+<svg id="soundIconOff" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+<span id="soundLabel">Suara Aktif</span>
+</button>
+
+<main class="container">
+<!-- 1. Amplop Pembuka 3D -->
+<section class="screen envelope-screen is-entering" id="envelopeScreen" aria-label="Amplop surat untuk Fatia">
+<h1 class="envelope-title">Untuk Pacarku Fatia</h1>
+<p class="envelope-subtitle">Sebuah surat kecil yang disiapkan khusus untukmu.</p>
+
+<div class="envelope-stage">
+<div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="Klik untuk membuka amplop surat">
+<div class="env-shadow"></div>
+<div class="env-back"></div>
+<div class="env-letter-peek" aria-hidden="true">
+<span class="peek-title">Untuk Fatia</span>
+<div class="peek-bars"><span></span><span></span><span></span></div>
+</div>
+<div class="env-front" aria-hidden="true">
+<div class="env-left"></div>
+<div class="env-right"></div>
+<div class="env-bottom"></div>
+</div>
+<div class="env-flap-wrap" aria-hidden="true"><div class="env-flap"></div></div>
+<button type="button" class="wax-seal" id="sealBtn" aria-label="Buka segel amplop">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+</button>
+</div>
+</div>
+
+<button type="button" class="btn btn-primary" id="openBtn">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+<span>Buka Surat</span>
+</button>
+<p class="env-hint">Tekan segel amplop atau tombol di atas</p>
+</section>
+
+<!-- 2. Isi Surat Multi Halaman -->
+<section class="screen card-3d is-hidden" id="letterBook" data-tilt aria-live="polite">
+<div class="card-top">
+<span class="mini-badge">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+Untuk Fatia
+</span>
+<div class="progress-dots" role="tablist" aria-label="Pilih halaman surat">
+<button type="button" class="progress-dot active" data-goto="1" role="tab" aria-selected="true" aria-label="Halaman 1"></button>
+<button type="button" class="progress-dot" data-goto="2" role="tab" aria-selected="false" aria-label="Halaman 2"></button>
+<button type="button" class="progress-dot" data-goto="3" role="tab" aria-selected="false" aria-label="Halaman 3"></button>
+</div>
+</div>
+
+<div class="pages-viewport">
+<!-- Halaman 1 -->
+<div class="page active" data-page="1">
+<div class="page-header"><h2>Halo, Fatia</h2></div>
+<div class="page-content">
+<p>Makasih ya sayang udah luangkan waktu sejenak untuk membaca ini. Aku cuma ingin menuliskan beberapa hal yang mungkin jarang kubilang secara langsung.</p>
+<p>Kehadiranmu di hari-hariku membawa banyak sekali warna baru yang bikin semuanya terasa jauh lebih berarti dan menenangkan.</p>
+</div>
+</div>
+
+<!-- Halaman 2 -->
+<div class="page" data-page="2">
+<div class="page-header"><h2>Tentang Kamu</h2></div>
+<div class="page-content">
+<p>Setiap obrolan, tawa, dan waktu yang kita lewati selalu punya tempat spesial di ingatan. Kamu punya cara sendiri buat bikin hal-hal sederhana jadi terasa istimewa.</p>
+<p>Makasih ya sayang atas kesabaran, kebaikan, dan semua hal tulus yang sudah kamu bagikan selama ini.</p>
+</div>
+</div>
+
+<!-- Halaman 3 -->
+<div class="page" data-page="3">
+<div class="page-header"><h2>Catatan Kecil</h2></div>
+<div class="page-content">
+<p>Ingatlah untuk selalu menjaga diri dan tetap jadi pribadi hebat seperti yang selama ini aku kenal. Apapun keadaannya, teruslah melangkah dengan senyuman itu.</p>
+<p>Sekali lagi, makasih buat semuanya, Fatiaku sayang.</p>
+</div>
+</div>
+</div>
+
+<div class="navigation-footer">
+<button type="button" class="btn btn-secondary" id="prevBtn" disabled>Sebelumnya</button>
+<span class="page-indicator" id="pageIndicator">1 dari 3</span>
+<button type="button" class="btn btn-primary" id="nextBtn">Selanjutnya</button>
+</div>
+</section>
+
+<!-- 3. Kirim Pesan Balasan ke WhatsApp -->
+<section class="screen card-3d is-hidden" id="replyScreen" data-tilt aria-label="Kirim pesan ke WhatsApp">
+<div class="reply-header">
+<h2>Mau Balas Apa, Sayang?</h2>
+<p>Tulis pesan apa aja yang ada di pikiranmu, nanti langsung terkirim ke WhatsApp aku.</p>
+</div>
+
+<div class="quick-replies">
+<button type="button" class="chip-btn" data-quick="Makasih banyak ya sayang, aku seneng banget bacanya.">Seneng banget</button>
+<button type="button" class="chip-btn" data-quick="Lucu banget suratnya, aku kangen nih.">Kangen nih</button>
+<button type="button" class="chip-btn" data-quick="Makasih juga udah selalu ada buat aku.">Makasih juga</button>
+</div>
+
+<label class="reply-label" for="waMessage">Pesan untukku</label>
+<textarea id="waMessage" class="reply-textarea" maxlength="600" placeholder="Tulis pesan bebas di sini..."></textarea>
+<div class="reply-meta">
+<span class="reply-feedback" id="replyFeedback" aria-live="polite"></span>
+<span class="char-count" id="charCount">0/600</span>
+</div>
+
+<div class="reply-actions">
+<button type="button" class="btn btn-primary" id="sendWaBtn">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+<span>Kirim ke WhatsApp</span>
+</button>
+<button type="button" class="btn btn-secondary" id="backToLetterBtn">Baca Lagi</button>
+</div>
+</section>
+</main>
+
+<script>
+(function () {
+const WA_NUMBER = '6289674037725'; // 089674037725
+
+const bgDecor = document.getElementById('bgDecor');
+const soundToggle = document.getElementById('soundToggle');
+const soundIconOn = document.getElementById('soundIconOn');
+const soundIconOff = document.getElementById('soundIconOff');
+const soundLabel = document.getElementById('soundLabel');
+
+const envelopeScreen = document.getElementById('envelopeScreen');
+const envelopeBox = document.getElementById('envelopeBox');
+const sealBtn = document.getElementById('sealBtn');
+const openBtn = document.getElementById('openBtn');
+
+const letterBook = document.getElementById('letterBook');
+const pages = Array.from(document.querySelectorAll('.page'));
+const dots = Array.from(document.querySelectorAll('.progress-dot'));
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const pageIndicator = document.getElementById('pageIndicator');
+
+const replyScreen = document.getElementById('replyScreen');
+const waMessage = document.getElementById('waMessage');
+const replyFeedback = document.getElementById('replyFeedback');
+const charCount = document.getElementById('charCount');
+const sendWaBtn = document.getElementById('sendWaBtn');
+const backToLetterBtn = document.getElementById('backToLetterBtn');
+
+let currentPage = 1;
+const totalPages = pages.length;
+let isAnimating = false;
+let isOpeningEnvelope = false;
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudio() {
+if (!soundEnabled) return null;
+try {
+const Ctx = window.AudioContext || window.webkitAudioContext;
+if (!Ctx) return null;
+if (!audioCtx) audioCtx = new Ctx();
+if (audioCtx.state === 'suspended') audioCtx.resume();
+return audioCtx;
+} catch (e) {
+return null;
+}
+}
+
+function tone(freq, dur, type, vol, delay) {
+const ctx = getAudio();
+if (!ctx) return;
+const now = ctx.currentTime + (delay || 0);
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = type || 'sine';
+osc.frequency.setValueAtTime(freq, now);
+gain.gain.setValueAtTime(0.0001, now);
+gain.gain.exponentialRampToValueAtTime(vol || 0.06, now + 0.02);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(now);
+osc.stop(now + dur + 0.03);
+}
+
+function paperRustle() {
+const ctx = getAudio();
+if (!ctx) return;
+const len = Math.floor(ctx.sampleRate * 0.14);
+const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+const data = buffer.getChannelData(0);
+for (let i = 0; i < len; i++) {
+data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+}
+const src = ctx.createBufferSource();
+const filter = ctx.createBiquadFilter();
+const gain = ctx.createGain();
+src.buffer = buffer;
+filter.type = 'bandpass';
+filter.frequency.value = 1800;
+filter.Q.value = 0.8;
+gain.gain.setValueAtTime(0.08, ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+src.connect(filter);
+filter.connect(gain);
+gain.connect(ctx.destination);
+src.start();
+}
+
+function playClick() { tone(680, 0.09, 'triangle', 0.055); tone(980, 0.08, 'sine', 0.035, 0.02); }
+function playPageFlip() { paperRustle(); tone(460, 0.12, 'sine', 0.03, 0.03); }
+function playEnvelopeOpen() {
+paperRustle();
+[523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.36, 'sine', 0.048, i * 0.09));
+}
+function playSendChord() {
+[587.33, 739.99, 880, 1174.66].forEach((f, i) => tone(f, 0.42, 'triangle', 0.045, i * 0.07));
+}
+
+soundToggle.addEventListener('click', () => {
+soundEnabled = !soundEnabled;
+soundToggle.classList.toggle('is-muted', !soundEnabled);
+soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+soundIconOn.style.display = soundEnabled ? '' : 'none';
+soundIconOff.style.display = soundEnabled ? 'none' : '';
+soundLabel.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+if (soundEnabled) playClick();
+});
+
+const SPARK_COLORS = ['#d90368', '#ff4d94', '#ff85b3', '#ffd1e4', '#ffffff'];
+function burstSparkles(el, count) {
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const rect = el.getBoundingClientRect();
+const cx = rect.left + rect.width / 2;
+const cy = rect.top + rect.height / 2;
+const total = count || 16;
+
+for (let i = 0; i < total; i++) {
+const p = document.createElement('span');
+const isStar = i % 2 === 0;
+const size = (isStar ? 7 : 5) + Math.random() * 6;
+p.className = 'sparkle-particle ' + (isStar ? 'sparkle-star' : 'sparkle-dot');
+p.style.width = size + 'px';
+p.style.height = size + 'px';
+p.style.background = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+document.body.appendChild(p);
+
+const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.45;
+const dist = 42 + Math.random() * 68;
+const dx = Math.cos(angle) * dist;
+const dy = Math.sin(angle) * dist - 18;
+const rot = (Math.random() - 0.5) * 260;
+
+const anim = p.animate([
+{ transform: `translate(${cx - size / 2}px, ${cy - size / 2}px) scale(0.4) rotate(0deg)`, opacity: 1 },
+{ transform: `translate(${cx + dx - size / 2}px, ${cy + dy - size / 2}px) scale(1.1) rotate(${rot}deg)`, opacity: 0 }
+], {
+duration: 560 + Math.random() * 260,
+easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+fill: 'forwards'
+});
+anim.onfinish = () => p.remove();
+}
+}
+
+const svgNS = 'http://www.w3.org/2000/svg';
+for (let i = 0; i < 9; i++) {
+const svg = document.createElementNS(svgNS, 'svg');
+const path = document.createElementNS(svgNS, 'path');
+const sz = 14 + Math.random() * 18;
+svg.setAttribute('viewBox', '0 0 24 24');
+svg.classList.add('ambient-heart');
+svg.style.width = sz + 'px';
+svg.style.height = sz + 'px';
+svg.style.left = Math.random() * 94 + '%';
+svg.style.animationDuration = (12 + Math.random() * 9) + 's';
+svg.style.animationDelay = (Math.random() * 8) + 's';
+path.setAttribute('d', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+svg.appendChild(path);
+bgDecor.appendChild(svg);
+}
+
+document.querySelectorAll('[data-tilt]').forEach((card) => {
+card.addEventListener('pointermove', (e) => {
+if (e.pointerType !== 'mouse') return;
+const r = card.getBoundingClientRect();
+const x = (e.clientX - r.left) / r.width - 0.5;
+const y = (e.clientY - r.top) / r.height - 0.5;
+card.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5.5).toFixed(2)}deg)`;
+});
+card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+});
+
+function switchScreen(from, to, onBeforeShow) {
+from.classList.remove('is-entering');
+from.classList.add('is-leaving');
+setTimeout(() => {
+from.classList.add('is-hidden');
+from.classList.remove('is-leaving');
+from.style.transform = '';
+if (typeof onBeforeShow === 'function') onBeforeShow();
+to.classList.remove('is-hidden');
+to.classList.add('is-entering');
+}, 360);
+}
+
+function triggerOpenEnvelope(originEl) {
+if (isOpeningEnvelope) return;
+isOpeningEnvelope = true;
+burstSparkles(originEl, 24);
+playEnvelopeOpen();
+
+envelopeBox.classList.add('is-opening');
+setTimeout(() => envelopeBox.classList.add('flap-behind'), 270);
+setTimeout(() => envelopeBox.classList.add('letter-out'), 380);
+setTimeout(() => {
+switchScreen(envelopeScreen, letterBook, () => {
+envelopeBox.classList.remove('is-opening', 'flap-behind', 'letter-out');
+isOpeningEnvelope = false;
+});
+}, 1120);
+}
+
+openBtn.addEventListener('click', () => triggerOpenEnvelope(openBtn));
+sealBtn.addEventListener('click', (e) => { e.stopPropagation(); triggerOpenEnvelope(sealBtn); });
+envelopeBox.addEventListener('click', () => triggerOpenEnvelope(sealBtn));
+envelopeBox.addEventListener('keydown', (e) => {
+if (e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+triggerOpenEnvelope(sealBtn);
+}
+});
+
+function updateControls() {
+pageIndicator.textContent = `${currentPage} dari ${totalPages}`;
+prevBtn.disabled = currentPage === 1;
+nextBtn.textContent = currentPage === totalPages ? 'Selesai' : 'Selanjutnya';
+dots.forEach((d, idx) => {
+const active = idx + 1 === currentPage;
+d.classList.toggle('active', active);
+d.setAttribute('aria-selected', String(active));
+});
+}
+
+function resetToFirstPage() {
+pages.forEach((p, idx) => {
+p.classList.remove('enter-next', 'enter-prev', 'leave-next', 'leave-prev');
+p.classList.toggle('active', idx === 0);
+});
+currentPage = 1;
+updateControls();
+}
+
+function goToPage(targetPage) {
+if (isAnimating || targetPage === currentPage || targetPage < 1 || targetPage > totalPages) return;
+isAnimating = true;
+const dir = targetPage > currentPage ? 'next' : 'prev';
+const currentEl = pages[currentPage - 1];
+const nextEl = pages[targetPage - 1];
+
+currentEl.classList.remove('enter-next', 'enter-prev', 'leave-next', 'leave-prev');
+currentEl.classList.add(dir === 'next' ? 'leave-next' : 'leave-prev');
+playPageFlip();
+
+setTimeout(() => {
+currentEl.classList.remove('active', 'leave-next', 'leave-prev');
+nextEl.classList.remove('enter-next', 'enter-prev', 'leave-next', 'leave-prev');
+nextEl.classList.add('active', dir === 'next' ? 'enter-next' : 'enter-prev');
+currentPage = targetPage;
+updateControls();
+isAnimating = false;
+}, 230);
+}
+
+nextBtn.addEventListener('click', () => {
+burstSparkles(nextBtn, 15);
+if (currentPage < totalPages) {
+goToPage(currentPage + 1);
+} else {
+playSendChord();
+switchScreen(letterBook, replyScreen);
+}
+});
+
+prevBtn.addEventListener('click', () => {
+burstSparkles(prevBtn, 12);
+goToPage(currentPage - 1);
+});
+
+dots.forEach((dot) => {
+dot.addEventListener('click', () => {
+burstSparkles(dot, 8);
+goToPage(Number(dot.dataset.goto));
+});
+});
+
+document.querySelectorAll('.chip-btn').forEach((chip) => {
+chip.addEventListener('click', () => {
+burstSparkles(chip, 10);
+playClick();
+waMessage.value = chip.dataset.quick;
+charCount.textContent = `${waMessage.value.length}/600`;
+replyFeedback.textContent = 'Pesan cepat dipilih, boleh diedit lagi.';
+waMessage.focus();
+});
+});
+
+waMessage.addEventListener('input', () => {
+charCount.textContent = `${waMessage.value.length}/600`;
+if (replyFeedback.textContent) replyFeedback.textContent = '';
+});
+
+sendWaBtn.addEventListener('click', () => {
+const msg = waMessage.value.trim();
+if (!msg) {
+playClick();
+replyFeedback.textContent = 'Tulis pesannya dulu ya sebelum dikirim.';
+waMessage.focus();
+return;
+}
+burstSparkles(sendWaBtn, 22);
+playSendChord();
+const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+                replyFeedback.textContent = 'Membuka WhatsApp... ';
+                const fallbackLink = document.createElement('a');
+                fallbackLink.href = url;
+                fallbackLink.target = '_blank';
+                fallbackLink.rel = 'noopener noreferrer';
+                fallbackLink.textContent = 'Klik di sini jika tidak terbuka';
+                replyFeedback.appendChild(fallbackLink);
+
+                window.open(url, '_blank', 'noopener,noreferrer');
+            });
+
+            backToLetterBtn.addEventListener('click', () => {
+                burstSparkles(backToLetterBtn, 14);
+                playClick();
+                switchScreen(replyScreen, letterBook, resetToFirstPage);
+            });
+        })();
+    </script>
+</body>
+</html>
